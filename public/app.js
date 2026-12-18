@@ -9,10 +9,10 @@ const centers = {
 };
 function initMap(){
   map = L.map("world-map",{zoomControl:true,scrollWheelZoom:false,worldCopyJump:true}).setView([20,5],2);
-  L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png",{
-    attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>',
-    subdomains:"abcd",maxZoom:8
-  }).addTo(map);
+  L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+  attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+  maxZoom: 19
+}).addTo(map);
 }
 function clearMap(){mapLayers.forEach(layer=>map.removeLayer(layer));mapLayers=[];}
 function addRoutes(rows,color,weight){
