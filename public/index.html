@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#080d17">
+  <title>Radar SOC | Threat Intelligence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="brand"><div class="brand-mark">R</div><div><strong>RADAR<span class="brand-light">SOC</span></strong><small>THREAT INTELLIGENCE</small></div></div>
+      <div class="side-label">MONITORING</div>
+      <a class="nav active" href="#overview"><span>◈</span> Overview</a>
+      <a class="nav" href="#map-panel"><span>◎</span> Global activity</a>
+      <a class="nav" href="#attack-panels"><span>⌁</span> Attack telemetry</a>
+      <div class="side-label sources-label">DATA SOURCES</div>
+      <div class="source-item"><i class="dot green"></i><span>Cloudflare Radar</span><b id="source-state">WAITING</b></div>
+      <div class="sidebar-bottom"><div class="shield">⬡</div><div><b>Defensive monitoring</b><small>Aggregated public telemetry</small></div></div>
+    </aside>
+
+    <main class="main" id="overview">
+      <header class="topbar">
+        <div><div class="eyebrow">SECURITY OPERATIONS CENTER <span class="slash">/</span> GLOBAL THREAT INTELLIGENCE</div><h1>Threat overview</h1></div>
+        <div class="top-actions"><div class="live-pill"><i class="pulse"></i> MONITORING</div><button id="refresh" class="refresh-btn">↻ <span>Refresh</span></button></div>
+      </header>
+
+      <section class="notice"><span>ⓘ</span><p><b>Telemetry note:</b> Cloudflare Radar reports aggregated attack trends, not individual live packets or a complete view of the internet. Values below use a rolling 24-hour window.</p></section>
+
+      <section class="metrics">
+        <article class="metric"><div class="metric-head">LAYER 3 ATTACK ROUTES <span class="metric-icon cyan">⌁</span></div><div class="metric-value" id="l3-count">—</div><div class="metric-foot">Top origin → target pairs returned</div></article>
+        <article class="metric"><div class="metric-head">LAYER 7 ATTACK ROUTES <span class="metric-icon purple">◉</span></div><div class="metric-value" id="l7-count">—</div><div class="metric-foot">Top origin → target pairs returned</div></article>
+        <article class="metric"><div class="metric-head">NETWORK PROTOCOLS <span class="metric-icon blue">⌘</span></div><div class="metric-value" id="protocol-count">—</div><div class="metric-foot">Protocol categories in telemetry</div></article>
+        <article class="metric"><div class="metric-head">DATA FEED <span class="metric-icon green">◌</span></div><div class="metric-value feed-value" id="feed-status">CONNECTING</div><div class="metric-foot" id="updated-at">Waiting for provider response</div></article>
+      </section>
+
+      <section class="panel map-panel" id="map-panel">
+        <div class="panel-heading"><div><div class="eyebrow">GEOSPATIAL INTELLIGENCE</div><h2>Global attack activity</h2></div><div class="map-legend"><span><i class="legend-dot l3"></i> Layer 3</span><span><i class="legend-dot l7"></i> Layer 7</span></div></div>
+        <div id="world-map"></div>
+        <div class="map-caption"><span>Map lines connect reported origin and target country pairs.</span><span>Not packet-level geolocation</span></div>
+      </section>
+
+      <section class="two-col" id="attack-panels">
+        <article class="panel">
+          <div class="panel-heading"><div><div class="eyebrow">NETWORK LAYER</div><h2>Layer 3 attack routes</h2></div><span class="tag cyan-tag">L3 / DDoS</span></div>
+          <div class="table-wrap"><table><thead><tr><th>#</th><th>ORIGIN</th><th>TARGET</th><th>SHARE</th></tr></thead><tbody id="l3-table"><tr><td colspan="4" class="empty">Waiting for telemetry…</td></tr></tbody></table></div>
+        </article>
+        <article class="panel">
+          <div class="panel-heading"><div><div class="eyebrow">APPLICATION LAYER</div><h2>Layer 7 attack routes</h2></div><span class="tag purple-tag">L7 / HTTP</span></div>
+          <div class="table-wrap"><table><thead><tr><th>#</th><th>ORIGIN</th><th>TARGET</th><th>SHARE</th></tr></thead><tbody id="l7-table"><tr><td colspan="4" class="empty">Waiting for telemetry…</td></tr></tbody></table></div>
+        </article>
+      </section>
+
+      <section class="two-col lower">
+        <article class="panel chart-panel"><div class="panel-heading"><div><div class="eyebrow">NETWORK LAYER</div><h2>Attack protocol distribution</h2></div></div><div id="protocol-chart" class="bar-chart"><div class="empty">Waiting for telemetry…</div></div></article>
+        <article class="panel chart-panel"><div class="panel-heading"><div><div class="eyebrow">APPLICATION LAYER</div><h2>Mitigation product distribution</h2></div></div><div id="mitigation-chart" class="bar-chart"><div class="empty">Waiting for telemetry…</div></div></article>
+      </section>
+
+      <footer><span>RADARSOC <b>·</b> Defensive threat intelligence dashboard</span><span>Provider: <a href="https://radar.cloudflare.com/" target="_blank" rel="noreferrer">Cloudflare Radar ↗</a> <b>·</b> <span id="last-check">Last check —</span></span></footer>
+    </main>
+  </div>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
